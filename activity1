@@ -1,0 +1,84 @@
+class Smartphone:
+    def __init__(self, brand,model,storage_gb):
+        self.brand = brand
+        self.model = model
+        self.storage_gb = storage_gb                       
+
+
+phone_a = Smartphone("samsung","A56","512")
+phone_b = Smartphone("Apple","iphone16","512")
+
+
+print(phone_a.brand, phone_a.model, phone_a.storage_gb) 
+print(phone_b.brand, phone_b.model, phone_b.storage_gb) 
+
+class Smartphone:
+    def __init__(self, brand, model, storage_gb):
+        self.brand = brand
+        self.model = model
+        self.storage_gb = storage_gb
+
+    def specs(self):
+        print(f"🔧 {self.brand} {self.model} | {self.storage_gb}GB storage")
+
+    def call(self, number):
+        print(f"📞 Calling {number} from {self.brand} {self.model}...")
+
+phone = Smartphone("samsung","A56","512")
+phone.specs()           
+phone.call("0712345678")
+
+class Smartphone:
+    def __init__(self, brand, model, storage_gb):
+        self.brand = brand
+        self.model = model
+        self.storage_gb = storage_gb
+        self._battery = 100  
+
+    @property
+    def battery(self):
+        
+        return self._battery
+
+    def use(self, minutes):
+    
+        drain = max(1, minutes // 10)  
+        self._battery = max(0, self._battery - drain)
+        print(f"🔋 Used {minutes} min. Battery now {self._battery}%")
+
+    def charge(self, amount):
+        
+        if amount < 0:
+            raise ValueError("Charge amount must be positive")
+        self._battery = min(100, self._battery + amount)
+        print(f"⚡‼️😱 Charged by {amount}%. Battery now {self._battery}%")
+
+    def specs(self):
+        print(f"🔧 {self.brand} {self.model} | {self.storage_gb}GB | 🔋 {self._battery}%")
+
+phone = Smartphone("samsung","A56","512")
+phone.use(35)       
+print(phone.battery) 
+phone.charge(15)    
+
+class Gamingphone(Smartphone):
+    def _init_(self,brand,model,storage_gb,gpu):
+        super().__init__(brand, model, storage_gb)
+        self.gpu = gpu
+
+    def specs(self):
+        print(f"🎮🛸🌝 {self.brand} {self.model} | {self.storage_gb}GB | GPU: {self.gpu} | 🔋 {self.battery}%")
+
+    
+    def play_game(self, title, minutes=30):
+        print(f"🕹️ Playing {title} on {self.gpu}...")
+        
+        drain = max(1, minutes // 5)
+        
+        self._battery = max(0, self._battery - drain)
+        print(f"🔋 After gaming {minutes} min, battery {self._battery}%")
+
+gp = Gamingphone("ASUS", "ROG Phone 8", 512, "Adreno 750")
+gp.specs()
+gp.play_game("Genshin Impact", 40)
+gp.specs()
